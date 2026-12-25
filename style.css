@@ -123,15 +123,7 @@ main {
     url("banner.gif") center 45% / cover no-repeat;
 }
 
-.banner::before,
-.banner::after {
-  content: "✿  ✧  ♡  ✿  ✧  ♡";
-  position: absolute;
-  color: rgba(112, 75, 43, .22);
-  font-size: 36px;
-  letter-spacing: 20px;
-  white-space: nowrap;
-}
+
 
 .banner::before {
   top: 35px;
@@ -161,20 +153,6 @@ main {
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-}
-
-.banner-decoration {
-  position: absolute;
-  top: 40%;
-  left: 12%;
-  font-size: 55px;
-  color: rgba(255,255,255,.55);
-}
-
-.banner-decoration.second {
-  left: auto;
-  right: 12%;
-  top: 25%;
 }
 
 .server-content {
