@@ -109,12 +109,13 @@ main {
   height: 350px;
   position: relative;
   overflow: hidden;
+
   background:
-    radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.55), transparent 35%),
-    radial-gradient(ellipse at 85% 85%, rgba(183,123,69,.22), transparent 40%),
-    linear-gradient(120deg, #edb96f, #f3d4a9 48%, #d89a50);
-  display: grid;
-  place-items: center;
+    linear-gradient(
+      rgba(89, 64, 47, 0.08),
+      rgba(89, 64, 47, 0.08)
+    ),
+    url("banner.jpg") center 45% / cover no-repeat;
 }
 
 .banner::before,
