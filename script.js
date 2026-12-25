@@ -1,60 +1,49 @@
 
-// RKU WEBSITE JAVASCRIPT
-
-// Smooth reveal animations
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, {
-  threshold: 0.15
-});
-
-document.querySelectorAll(
-  '.stat-card, .about, .status-card'
-).forEach(element => {
-  element.classList.add('reveal');
-  observer.observe(element);
-});
-
-// Discord server configuration
-const SERVER_ID = 'YOUR_DISCORD_SERVER_ID';
+const SERVER_ID = '1500615292085342390';
+const INVITE_CODE = 'KG44UKJ4pW';
 
 async function updateDiscord() {
-  const statusText = document.getElementById('status-text');
-  const onlineCount = document.getElementById('online');
+  const membersElement = document.getElementById('members');
+  const onlineElement = document.getElementById('online');
+  const statusElement = document.getElementById('status-text');
 
-  if (!SERVER_ID || SERVER_ID.includes('YOUR_')) {
-    statusText.textContent = 'Discord status not configured';
-    return;
-  }
-
+  // Get online count from the Discord server widget
   try {
-    const response = await fetch(
+    const widgetResponse = await fetch(
       `https://discord.com/api/guilds/${SERVER_ID}/widget.json`
     );
 
-    if (!response.ok) throw new Error('Widget unavailable');
+    if (!widgetResponse.ok) throw new Error('Widget unavailable');
 
-    const data = await response.json();
-
-    statusText.textContent = 'Server is online';
-    onlineCount.textContent = data.presence_count ?? '—';
-
+    const widgetData = await widgetResponse.json();
+    onlineElement.textContent = widgetData.presence_count ?? '—';
+    statusElement.textContent = 'Server is online';
   } catch (error) {
-    statusText.textContent = 'Status unavailable';
-    onlineCount.textContent = '—';
+    onlineElement.textContent = '—';
+    statusElement.textContent = 'Status unavailable';
+  }
+
+  // Get approximate total member count from the invite
+  try {
+    const inviteResponse = await fetch(
+      `https://discord.com/api/v10/invites/${INVITE_CODE}?with_counts=true`
+    );
+
+    if (!inviteResponse.ok) throw new Error('Invite unavailable');
+
+    const inviteData = await inviteResponse.json();
+    membersElement.textContent =
+      inviteData.approximate_member_count ?? '—';
+  } catch (error) {
+    membersElement.textContent = '—';
   }
 }
 
 updateDiscord();
 setInterval(updateDiscord, 60000);
 
-// Footer year
+// Update the footer year automatically
 const footer = document.querySelector('footer p');
-
 if (footer) {
   footer.textContent =
     `© ${new Date().getFullYear()} rku. all rights reserved.`;
