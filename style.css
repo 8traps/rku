@@ -214,3 +214,25 @@ footer a {
     gap: 15px;
   }
 }
+
+/* Scroll reveal animations */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #b6a4ff;
+  color: #111116;
+}
