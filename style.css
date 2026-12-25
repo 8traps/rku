@@ -115,7 +115,7 @@ main {
       rgba(89, 64, 47, 0.08),
       rgba(89, 64, 47, 0.08)
     ),
-    url("banner.jpg") center 45% / cover no-repeat;
+    url("banner.gif") center 45% / cover no-repeat;
 }
 
 .banner::before,
