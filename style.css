@@ -182,17 +182,22 @@ main {
   margin-top: -90px;
   position: relative;
   z-index: 2;
-  border: 8px solid var(--surface);
-  border-radius: 34px;
+
+  border: 7px solid var(--surface);
+  border-radius: 50%;
+  overflow: hidden;
+
   background: var(--peach);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  flex-wrap: wrap;
-  align-content: center;
-  color: var(--brown);
   box-shadow: 0 5px 20px rgba(89,64,47,.08);
+  flex-shrink: 0;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .avatar span {
